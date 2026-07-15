@@ -1,0 +1,79 @@
+/* CUSTOM STYLE SHEET FOR AAA SOLUSI LANDING PAGE */
+
+/* Hide default scrollbars but allow scrolling on specific elements */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom fonts styling fallback check */
+body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Scroll smooth settings */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+/* Pulse animation details */
+@keyframes softPulse {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* Loading dots animation for AI Bot Typing */
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: #4b5563;
+    border-radius: 50%;
+    display: inline-block;
+    animation: typingDelay 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingDelay {
+    0%, 80%, 100% { 
+        transform: scale(0);
+    } 
+    40% { 
+        transform: scale(1.0);
+    }
+}
+
+/* Stagger animation entries */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Highlight borders transitions */
+.hover-border-glow:hover {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+}
