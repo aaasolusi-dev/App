@@ -1,0 +1,40 @@
+name = "app"
+type = "javascript"
+main = "src/index.js"
+compatibility_date = "2024-07-15"
+
+# Cloudflare Pages configuration
+pages_build_caching = true
+
+# Workers configuration (jika diperlukan untuk custom logic)
+[env.production]
+name = "app-production"
+routes = [
+  { pattern = "example.com/*", zone_name = "example.com" }
+]
+
+[env.staging]
+name = "app-staging"
+routes = [
+  { pattern = "staging.example.com/*", zone_name = "example.com" }
+]
+
+# Build settings
+[build]
+command = "echo 'Static site - no build needed'"
+cwd = "./"
+watch_paths = ["src/**/*.js", "src/**/*.css", "src/**/*.html"]
+
+# KV Namespace (opsional, untuk caching)
+[[kv_namespaces]]
+binding = "CACHE"
+id = "YOUR_KV_NAMESPACE_ID"
+preview_id = "YOUR_PREVIEW_KV_NAMESPACE_ID"
+
+# Durable Objects (opsional)
+# [[durable_objects.bindings]]
+# name = "COUNTER"
+# class_name = "Counter"
+
+# Analytics Engine (opsional)
+analytics_engine_binding = "ANALYTICS"
